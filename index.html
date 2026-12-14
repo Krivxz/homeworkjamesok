@@ -4,78 +4,50 @@
     <title>My Profile</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
             font-family: Arial, sans-serif;
-            margin: 15px 5%;
+            margin: 40px 7%;
             color: black;
+            background-color: #f4f7f5; /* Light background so the border stands out */
+        }
+
+        /* Main border wrapping your entire profile */
+        .profile-box {
+            border: 4px solid #19a65a;
+            border-radius: 20px;
+            padding: 30px 40px;
+            background-color: white;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
         }
 
         h1 {
             text-align: center;
             color: #19a65a;
-            margin: 5px 0 20px;
-        }
-
-        h2 {
-            margin: 5px 0 10px;
-        }
-
-        .container {
-            display: flex;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .left {
-            width: 40%;
-        }
-
-        .right {
-            width: 60%;
         }
 
         .section {
-            margin-bottom: 15px;
+            margin-top: 45px;
+            margin-bottom: 60px;
         }
 
         ul, ol {
-            line-height: 1.5;
-            margin-top: 5px;
-            margin-left: 25px;
-        }
-
-        .media {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        img {
-            width: 100px;
-            height: 100px;
-            object-fit: cover;
-            margin: 5px;
-        }
-
-        video {
-            width: 100%;
-            max-width: 400px;
+            line-height: 2;
+            margin-left: 50px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
+            margin-top: 40px;
         }
 
         th, td {
             border: 1px solid black;
-            padding: 7px;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
             text-align: center;
         }
 
@@ -83,96 +55,104 @@
             background-color: yellow;
         }
 
-        @media (max-width: 700px) {
-            .container {
-                flex-direction: column;
-            }
+        /* Picture styling + animation setup */
+        img {
+            width: 200px;
+            margin-top: 20px;
+            margin-right: 15px;
+            border-radius: 12px;
+            border: 2px solid #ddd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
 
-            .left, .right {
-                width: 100%;
-            }
+        /* Picture hover animation */
+        img:hover {
+            transform: scale(1.08) rotate(2deg);
+            box-shadow: 0 10px 20px rgba(25, 166, 90, 0.35);
+            border-color: #19a65a;
+            cursor: pointer;
+        }
+
+        /* Video styling + animation setup */
+        video {
+            border-radius: 12px;
+            border: 2px solid #ddd;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        /* Video hover animation */
+        video:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+            border-color: #19a65a;
         }
     </style>
 </head>
 
 <body>
+    <div class="profile-box">
+        <div class="section">
+            <p>Insert photo here wsp cuh</p>
 
-    <h1>This is my profile</h1>
-
-    <div class="container">
-
-        <div class="left">
-
-            <div class="section">
-                <p>This is my favorite foods:</p>
-
-                <ul>
-                    <li>Khmer food</li>
-                    <li>Kary</li>
-                    <li>Fish soup</li>
-                </ul>
-            </div>
-
-            <div class="section">
-                <p>This is my favorite fruits:</p>
-
-                <ol>
-                    <li>Pine Apple</li>
-                    <li>Banana</li>
-                    <li>Apple</li>
-                </ol>
-            </div>
-
+            <img src="myphoto.jpg" alt="My Picture">
+            <img src="myphoto.webp" alt="My Picture">
+            <img src="myphotoo.webp" alt="My Picture">
         </div>
 
-        <div class="right">
+        <h2>My Video</h2>
 
-            <h2>My Pictures</h2>
+        <video width="400" controls>
+            <source src="kruprovot.mp4" type="video/mp4">
+            Your browser does not support video.
+        </video>
 
-            <div class="media">
-                <img src="myphoto.jpg" alt="My Picture 1">
-                <img src="myphoto.webp" alt="My Picture 2">
-                <img src="myphotoo.webp" alt="My Picture 3">
-            </div>
+        <h1>This is my profile</h1>
 
-            <h2>My Video</h2>
+        <div class="section">
+            <p>This is my favorite foods:</p>
 
-            <video controls>
-                <source src="kruprovot.mp4" type="video/mp4">
-                Your browser does not support video.
-            </video>
-
+            <ul>
+                <li>Khmer food</li>
+                <li>Kary</li>
+                <li>Fish soup</li>
+            </ul>
         </div>
 
+        <div class="section">
+            <p>This is my favorite fruits:</p>
+
+            <ol>
+                <li>Pine Apple</li>
+                <li>Banana</li>
+                <li>Apple</li>
+            </ol>
+        </div>
+
+        <table>
+            <tr>
+                <th><span class="highlight">Subject</span></th>
+                <th><span class="highlight">Score</span></th>
+                <th><span class="highlight">grade</span></th>
+            </tr>
+
+            <tr>
+                <td>JavaScript</td>
+                <td>90</td>
+                <td>Grade C</td>
+            </tr>
+
+            <tr>
+                <td>HTML</td>
+                <td>80</td>
+                <td>Grade B</td>
+            </tr>
+
+            <tr>
+                <td>CSS</td>
+                <td>96</td>
+                <td>Grade A</td>
+            </tr>
+        </table>
     </div>
-
-    <h2>My Subject Scores</h2>
-
-    <table>
-        <tr>
-            <th><span class="highlight">Subject</span></th>
-            <th><span class="highlight">Score</span></th>
-            <th><span class="highlight">Grade</span></th>
-        </tr>
-
-        <tr>
-            <td>JavaScript</td>
-            <td>90</td>
-            <td>Grade C</td>
-        </tr>
-
-        <tr>
-            <td>HTML</td>
-            <td>80</td>
-            <td>Grade B</td>
-        </tr>
-
-        <tr>
-            <td>CSS</td>
-            <td>96</td>
-            <td>Grade A</td>
-        </tr>
-    </table>
-
 </body>
 </html>
